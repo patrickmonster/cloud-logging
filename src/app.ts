@@ -24,10 +24,8 @@ if (existsSync(envDir)) {
 // 환경변수
 import { ParseInt } from 'utils/object';
 import 'utils/procesTuning';
-import { addServerRequest } from 'utils/serverState';
 
 const server = fastify({
-    // logger: env.NODE_ENV != 'prod'
     logger: { transport: { target: '@fastify/one-line-logger' } },
     ajv: { plugins: [ajvFilePlugin] },
 });
@@ -36,7 +34,12 @@ const server = fastify({
 server.register(helmet, { global: true });
 server.register(Multipart);
 
-server.register(AutoLoad, { dir: join(__dirname, 'plugins') });
+server.register(AutoLoad, {
+    dir: join(__dirname, 'plugins'),
+    options: {
+        templateDir: join(__dirname, 'views'),
+    },
+});
 // 라우터
 server.register(AutoLoad, { dir: join(__dirname, 'routes'), ignorePattern: /.*(test|spec|interface).*/ });
 
@@ -47,12 +50,6 @@ server.listen({ port: ParseInt(process.env.PORT || 3000), host: '::' }, (err, ad
     }
     console.log(`Server started in  ${process.uptime()}s`);
     console.log(`Server listening at ${address}`);
-});
-
-// 서버 요청 카운트
-server.addHook('onRequest', (request, reply, done) => {
-    addServerRequest();
-    done();
 });
 
 //////////////////////////////////////////////////////////////////////

@@ -22,34 +22,12 @@ export default fp(async function (fastify, opts) {
         openapi: {
             openapi: '3.0.0',
             info: {
-                title: '방송알리미 API',
-                description: `
-방송알리미 OpenAPI 문서입니다.
-
-개발자 디스코드 : https://discord.gg/Th3a6JE
-        `,
+                title: 'API',
+                description: ``,
                 version,
             },
             tags: [
                 /// 버전 관련
-                { name: 'Auth', description: '인증' },
-
-                { name: 'Main', description: '매인화면 관련 (캐싱적용) API' },
-                // { name: 'WebSocket', description: '웹 소캣' },
-
-                { name: 'Notice', description: '알림' },
-
-                { name: 'Discord', description: '디스코드 관련 API' },
-
-                { name: 'Infra', description: '인프라 설정' },
-                { name: 'Admin', description: '관리자 관리용 API' },
-                { name: 'System', description: '시스템 관리용 API' },
-                { name: 'KakaoBot', description: '카카오 봇 API' },
-
-                { name: 'Util', description: '유틸리티 관련 API' },
-
-                { name: 'Paymont', description: '결제 모듈' },
-                { name: 'File', description: '파일서버 (S3)' },
             ],
             // schemes: [process.env.MASTER_KEY ? 'https' : 'http'],
             components: {
@@ -57,11 +35,6 @@ export default fp(async function (fastify, opts) {
                     Bearer: {
                         type: 'http',
                         scheme: 'bearer',
-                    },
-                    Master: {
-                        type: 'apiKey',
-                        name: 'Master',
-                        in: 'header',
                     },
                 },
             },
